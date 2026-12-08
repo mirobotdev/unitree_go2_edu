@@ -100,3 +100,19 @@ components:
     include: submodule
     upstream_commit: de7f712acbe0b9dde77ca4e1c35183396c2a9b82
     license: BSD-3-Clause
+  - name: point_lio_unilidar
+    role: slam   # expects /unilidar/cloud and /unilidar/imu; remap to the Go2's utlidar topics
+    path: upstream/point_lio_unilidar
+    source: https://github.com/unitreerobotics/point_lio_unilidar
+    branch: main
+    include: submodule
+    upstream_commit: 18ed5976d8fab2bd8a5148c26a40692bd3c0dc91
+    license: GPL-2.0
+  - name: unitree_slam
+    role: slam_navigation_client   # client for Unitree's on-robot SLAM/navigation service (EDU Plus Mid-360 / XT16)
+    path: upstream/unitree_slam
+    source: https://github.com/unitreerobotics/unitree_slam
+    branch: main
+    include: submodule
+    upstream_commit: 1e49bfa4dca2c992a566ee7d1d8480d4102149b8
+    license: NOASSERTION   # no licence declared upstream

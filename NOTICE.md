@@ -28,6 +28,8 @@ These components bundle further third-party code (for example Eclipse Cyclone DD
 | `upstream/unitree_mujoco` | https://github.com/unitreerobotics/unitree_mujoco | BSD-3-Clause |
 | `upstream/unitree_model` | https://github.com/unitreerobotics/unitree_model | BSD-3-Clause |
 | `upstream/unitree_ros` | https://github.com/unitreerobotics/unitree_ros | BSD-3-Clause |
+| `upstream/point_lio_unilidar` | https://github.com/unitreerobotics/point_lio_unilidar | GPL-2.0 (linked only; not combined with MiRobot's Apache-2.0 code) |
+| `upstream/unitree_slam` | https://github.com/unitreerobotics/unitree_slam | No licence declared upstream as of 2026-12-09 (linked only) |
 
 ## Modifications
 

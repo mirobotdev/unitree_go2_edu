@@ -16,7 +16,7 @@ OWNER=unitreerobotics
 # name:branch — copied into the repo with git subtree
 SUBTREES=(unitree_sdk2:main unitree_sdk2_python:master unitree_ros2:master unitree_rl_lab:main unitree_dds_wrapper:main)
 # linked as git submodules (branch is set in .gitmodules)
-SUBMODULES=(unitree_mujoco unitree_rl_gym unitree_rl_mjlab unitree_model unitree_ros)
+SUBMODULES=(unitree_mujoco unitree_rl_gym unitree_rl_mjlab unitree_model unitree_ros point_lio_unilidar unitree_slam)
 
 set_commit() {  # name sha -> update upstream_commit for that component in platform.yaml
   python3 - "$1" "$2" <<'PY'
