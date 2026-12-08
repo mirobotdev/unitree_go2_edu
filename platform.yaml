@@ -1,0 +1,102 @@
+# Platform manifest read by ROKO.
+# Upstream commits below are updated by scripts/sync_upstream.sh.
+schema_version: 1
+
+platform:
+  id: unitree_go2_edu
+  vendor: Unitree Robotics
+  model: Go2
+  editions: [EDU, EDU Plus]   # Go2 ENT builds only if they include secondary development (SDK access)
+  type: quadruped
+  maintainer: MiRobot Global Pty Ltd
+  roko_adapter: roko/          # MiRobot integration layer (in progress)
+
+environment:
+  os: [ubuntu-20.04, ubuntu-22.04]
+  arch: [x86_64, aarch64]
+  ros2_distro: humble          # unitree_ros2 also supports foxy on Ubuntu 20.04
+  dds: cyclonedds
+  python_sdk: unitree_sdk2_python
+  firmware: unknown            # fill in the Go2 firmware versions this set is tested with
+
+components:
+  - name: unitree_sdk2
+    role: control_sdk
+    path: upstream/unitree_sdk2
+    source: https://github.com/unitreerobotics/unitree_sdk2
+    branch: main
+    include: subtree
+    upstream_commit: b7fec6020eb93d4c059a6edf19905e12a75a8d3d
+    license: BSD-3-Clause
+  - name: unitree_sdk2_python
+    role: python_sdk
+    path: upstream/unitree_sdk2_python
+    source: https://github.com/unitreerobotics/unitree_sdk2_python
+    branch: master
+    include: subtree
+    upstream_commit: 814556d15970dd2ecf1c9984e845ca02ab07e206
+    license: BSD-3-Clause
+  - name: unitree_ros2
+    role: ros2_interface
+    path: upstream/unitree_ros2
+    source: https://github.com/unitreerobotics/unitree_ros2
+    branch: master
+    include: subtree
+    upstream_commit: 668d1ec5a05d1c38d3306bdca7d59f2ba3581a88
+    license: BSD-3-Clause
+  - name: unitree_dds_wrapper
+    role: dds_helpers
+    path: upstream/unitree_dds_wrapper
+    source: https://github.com/unitreerobotics/unitree_dds_wrapper
+    branch: main
+    include: subtree
+    upstream_commit: 369808ab6f9f24e3c0a8fc39c764472c1ac54a25
+    license: BSD-3-Clause
+  - name: unitree_rl_lab
+    role: rl_training
+    path: upstream/unitree_rl_lab
+    source: https://github.com/unitreerobotics/unitree_rl_lab
+    branch: main
+    include: subtree
+    upstream_commit: 4960b84732b0c2ec593dccbfe963fda1bcd7b1e3
+    license: Apache-2.0
+  - name: unitree_rl_gym
+    role: rl_training
+    path: upstream/unitree_rl_gym
+    source: https://github.com/unitreerobotics/unitree_rl_gym
+    branch: main
+    include: submodule
+    upstream_commit: 276801e46c5d433564f24658bac64f254b7d2d4b
+    license: BSD-3-Clause
+  - name: unitree_rl_mjlab
+    role: rl_training
+    path: upstream/unitree_rl_mjlab
+    source: https://github.com/unitreerobotics/unitree_rl_mjlab
+    branch: main
+    include: submodule
+    upstream_commit: 2d393b4a0b12fa03df4abe09fe63fa45c31675b3
+    license: Apache-2.0
+  - name: unitree_mujoco
+    role: simulator
+    path: upstream/unitree_mujoco
+    source: https://github.com/unitreerobotics/unitree_mujoco
+    branch: main
+    include: submodule
+    upstream_commit: 1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d
+    license: BSD-3-Clause
+  - name: unitree_model
+    role: robot_description
+    path: upstream/unitree_model
+    source: https://github.com/unitreerobotics/unitree_model
+    branch: main
+    include: submodule
+    upstream_commit: b6a8942b0803b6c137e58cef12beb4b03e4a2fa7
+    license: BSD-3-Clause
+  - name: unitree_ros
+    role: robot_description   # ROS 1; contains robots/go2_description (URDF, meshes)
+    path: upstream/unitree_ros
+    source: https://github.com/unitreerobotics/unitree_ros
+    branch: master
+    include: submodule
+    upstream_commit: de7f712acbe0b9dde77ca4e1c35183396c2a9b82
+    license: BSD-3-Clause
