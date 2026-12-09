@@ -5,9 +5,17 @@ schema_version: 1
 platform:
   id: unitree_go2_edu
   vendor: Unitree Robotics
-  model: Go2
-  editions: [EDU, EDU Plus]   # Go2 ENT builds only if they include secondary development (SDK access)
-  type: quadruped
+  models:
+    - id: go2
+      name: Go2
+      type: quadruped
+      motors: 12
+      editions: [EDU, EDU Plus]   # Go2 ENT builds only if they include secondary development (SDK access)
+    - id: go2w
+      name: Go2-W
+      type: wheeled_quadruped
+      motors: 16                  # 12 leg joints + 4 wheels (indices 12-15)
+      editions: [EDU]
   maintainer: MiRobot Global Pty Ltd
   roko_adapter: roko/          # MiRobot integration layer (in progress)
 
@@ -17,11 +25,12 @@ environment:
   ros2_distro: humble          # unitree_ros2 also supports foxy on Ubuntu 20.04
   dds: cyclonedds
   python_sdk: unitree_sdk2_python
-  firmware: unknown            # fill in the Go2 firmware versions this set is tested with
+  firmware: unknown            # fill in the Go2 / Go2-W firmware versions this set is tested with
 
 components:
   - name: unitree_sdk2
     role: control_sdk
+    models: [go2, go2w]
     path: upstream/unitree_sdk2
     source: https://github.com/unitreerobotics/unitree_sdk2
     branch: main
@@ -30,6 +39,7 @@ components:
     license: BSD-3-Clause
   - name: unitree_sdk2_python
     role: python_sdk
+    models: [go2, go2w]
     path: upstream/unitree_sdk2_python
     source: https://github.com/unitreerobotics/unitree_sdk2_python
     branch: master
@@ -38,6 +48,7 @@ components:
     license: BSD-3-Clause
   - name: unitree_ros2
     role: ros2_interface
+    models: [go2, go2w]
     path: upstream/unitree_ros2
     source: https://github.com/unitreerobotics/unitree_ros2
     branch: master
@@ -46,6 +57,7 @@ components:
     license: BSD-3-Clause
   - name: unitree_dds_wrapper
     role: dds_helpers
+    models: [go2]   # go2w untested
     path: upstream/unitree_dds_wrapper
     source: https://github.com/unitreerobotics/unitree_dds_wrapper
     branch: main
@@ -54,6 +66,7 @@ components:
     license: BSD-3-Clause
   - name: unitree_rl_lab
     role: rl_training
+    models: [go2, go2w]
     path: upstream/unitree_rl_lab
     source: https://github.com/unitreerobotics/unitree_rl_lab
     branch: main
@@ -62,6 +75,7 @@ components:
     license: Apache-2.0
   - name: unitree_rl_gym
     role: rl_training
+    models: [go2]
     path: upstream/unitree_rl_gym
     source: https://github.com/unitreerobotics/unitree_rl_gym
     branch: main
@@ -70,6 +84,7 @@ components:
     license: BSD-3-Clause
   - name: unitree_rl_mjlab
     role: rl_training
+    models: [go2]
     path: upstream/unitree_rl_mjlab
     source: https://github.com/unitreerobotics/unitree_rl_mjlab
     branch: main
@@ -78,6 +93,7 @@ components:
     license: Apache-2.0
   - name: unitree_mujoco
     role: simulator
+    models: [go2, go2w]
     path: upstream/unitree_mujoco
     source: https://github.com/unitreerobotics/unitree_mujoco
     branch: main
@@ -86,6 +102,7 @@ components:
     license: BSD-3-Clause
   - name: unitree_model
     role: robot_description
+    models: [go2, go2w]
     path: upstream/unitree_model
     source: https://github.com/unitreerobotics/unitree_model
     branch: main
@@ -94,6 +111,7 @@ components:
     license: BSD-3-Clause
   - name: unitree_ros
     role: robot_description   # ROS 1; contains robots/go2_description (URDF, meshes)
+    models: [go2, go2w]
     path: upstream/unitree_ros
     source: https://github.com/unitreerobotics/unitree_ros
     branch: master
@@ -102,6 +120,7 @@ components:
     license: BSD-3-Clause
   - name: point_lio_unilidar
     role: slam   # expects /unilidar/cloud and /unilidar/imu; remap to the Go2's utlidar topics
+    models: [go2]   # go2w untested
     path: upstream/point_lio_unilidar
     source: https://github.com/unitreerobotics/point_lio_unilidar
     branch: main
@@ -110,6 +129,7 @@ components:
     license: GPL-2.0
   - name: unitree_slam
     role: slam_navigation_client   # client for Unitree's on-robot SLAM/navigation service (EDU Plus Mid-360 / XT16)
+    models: [go2]   # EDU Plus; go2w untested
     path: upstream/unitree_slam
     source: https://github.com/unitreerobotics/unitree_slam
     branch: main

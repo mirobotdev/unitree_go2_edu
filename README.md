@@ -1,19 +1,39 @@
 # unitree_go2_edu
 
-Unitree Go2 EDU open-source code, curated by [MiRobot](https://www.mirobot.ai) for **ROKO**, MiRobot's robotics programming IDE.
+Unitree Go2 EDU and Go2-W EDU open-source code, curated by [MiRobot](https://www.mirobot.ai) for **ROKO**, MiRobot's robotics programming IDE.
 
-This repository brings Unitree Robotics' publicly released code for the **Unitree Go2** quadruped together in one place, keeps it in sync with the original repositories, and is the base that ROKO integrates with.
+This repository brings Unitree Robotics' publicly released code for the **Unitree Go2** and **Go2-W** quadrupeds together in one place, keeps it in sync with the original repositories, and is the base that ROKO integrates with.
 
 > All code under `upstream/` is © Unitree Robotics (HangZhou YuShu Technology Co., Ltd) and is redistributed unmodified under its original licence. See [NOTICE.md](NOTICE.md).
 
-## Which Go2 models this is for
+## Which robots this is for
 
-Unitree only opens its SDK ("secondary development") on the **Go2 EDU** editions, so this code runs on:
+This repository covers both the legged **Go2** and the wheeled **Go2-W**. They share the same SDKs and DDS messages. The Go2-W adds four wheel motors (16 motors in total; wheels are indices 12–15) and has its own examples and robot models in `go2w` folders.
+
+Unitree only opens its SDK ("secondary development") on the **EDU** editions, so this code runs on:
 
 - **Go2 EDU** and **Go2 EDU Plus** (all configurations)
+- **Go2-W EDU**
 - **Go2 ENT** builds only if they include secondary development. Some ENT builds are based on the Go2 Pro and do not allow SDK access; check with your supplier.
 
-It does **not** run on the Go2 Air or Go2 Pro. The wheeled **Go2-W** uses the same SDK with its own examples (`go2w`).
+It does **not** run on the Go2 Air or Go2 Pro.
+
+### Model support by component
+
+| Component | Go2 EDU | Go2-W EDU | Go2-W specifics |
+|---|---|---|---|
+| unitree_sdk2 | ✅ | ✅ | `example/go2w` (sport client, low-level stand example) |
+| unitree_sdk2_python | ✅ | ✅ | `example/go2w` (high- and low-level) |
+| unitree_ros2 | ✅ | ✅ | Same messages; recognises the wheeled sport mode |
+| unitree_dds_wrapper | ✅ | Untested | No model-specific code |
+| unitree_rl_lab | ✅ | ✅ | Go2-W training config and `deploy/robots/go2w` |
+| unitree_rl_gym | ✅ | ❌ | Legged Go2 only |
+| unitree_rl_mjlab | ✅ | ❌ | Legged Go2 only |
+| unitree_mujoco | ✅ | ✅ | `unitree_robots/go2w` model |
+| unitree_model | ✅ | ✅ | Go2-W model used by unitree_rl_lab |
+| unitree_ros | ✅ | ✅ | `robots/go2w_description` (URDF, meshes) |
+| point_lio_unilidar | ✅ | Untested | Uses LiDAR topics only |
+| unitree_slam | EDU Plus | Untested | Uses Unitree's on-robot SLAM service |
 
 ## Getting the code
 
@@ -75,4 +95,4 @@ Files under `upstream/` are not edited in place. MiRobot fixes to Unitree code a
 
 MiRobot's own code in this repository is licensed under the [Apache License 2.0](LICENSE). Code under `upstream/` keeps the licence of its original repository. See [NOTICE.md](NOTICE.md).
 
-"MiRobot" and "ROKO" are trademarks of MiRobot Global Pty Ltd. "Unitree" and "Go2" belong to HangZhou YuShu Technology Co., Ltd. The Apache licence grants no trademark rights.
+"MiRobot" and "ROKO" are trademarks of MiRobot Global Pty Ltd. "Unitree", "Go2" and "Go2-W" belong to HangZhou YuShu Technology Co., Ltd. The Apache licence grants no trademark rights.
