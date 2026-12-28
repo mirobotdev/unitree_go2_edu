@@ -35,7 +35,7 @@ components:
     source: https://github.com/unitreerobotics/unitree_sdk2
     branch: main
     include: subtree
-    upstream_commit: b7fec6020eb93d4c059a6edf19905e12a75a8d3d
+    upstream_commit: be1afa825809fab7b0f1ebd42db6c25a6e080cdb
     license: BSD-3-Clause
   - name: unitree_sdk2_python
     role: python_sdk
@@ -89,7 +89,7 @@ components:
     source: https://github.com/unitreerobotics/unitree_rl_mjlab
     branch: main
     include: submodule
-    upstream_commit: 2d393b4a0b12fa03df4abe09fe63fa45c31675b3
+    upstream_commit: 9a8e1313c762e7f21ca9543950c8323a7d24e230
     license: Apache-2.0
   - name: unitree_mujoco
     role: simulator
@@ -116,7 +116,7 @@ components:
     source: https://github.com/unitreerobotics/unitree_ros
     branch: master
     include: submodule
-    upstream_commit: de7f712acbe0b9dde77ca4e1c35183396c2a9b82
+    upstream_commit: be7cab11443e37044c0b548a1073b0012f411133
     license: BSD-3-Clause
   - name: point_lio_unilidar
     role: slam   # expects /unilidar/cloud and /unilidar/imu; remap to the Go2's utlidar topics
